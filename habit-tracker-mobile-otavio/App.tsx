@@ -1,49 +1,62 @@
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
-import { StyleSheet } from "react-native";
+import { Alert, StyleSheet } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { CriarHabitoScreen } from "./src/Screens/CriarHabitosScreen";
 import { DetalheHabitoScreen } from "./src/Screens/DetalheHabitoScreen";
-import { NovoHabitoScreen } from "./src/Screens/NovoHabitoScreen";
+import { EditarHabitoScreen } from "./src/Screens/EditarHabitosScreen";
 import { colors } from "./src/theme";
 import { DadosHabito, Habito } from "./src/types";
 
-type Tela = "formulario" | "detalhe";
+type TelaFluxo = "detalhe" | "editar";
+
+const HABITO_EXEMPLO: Habito = {
+  id: "1",
+  titulo: "Beber 2L de água",
+  categoria: "Saúde",
+  frequencia: "diario",
+  diasSemana: [0, 1, 2, 3, 4, 5, 6],
+  criadoEm: new Date().toISOString(),
+  sequencia: 5,
+  totalConclusoes: 12,
+};
+
+// Mude para "detalhe" se quiser abrir diretamente no fluxo Detalhes <-> Editar
+const MODO_TELA: "criar" | TelaFluxo = "criar";
 
 export default function App() {
-  const [tela, setTela] = useState<Tela>("formulario");
-  const [habito, setHabito] = useState<Habito | null>(null);
-  const [editando, setEditando] = useState(false);
+  const [telaFluxo, setTelaFluxo] = useState<TelaFluxo>("detalhe");
+  const [habito, setHabito] = useState<Habito>(HABITO_EXEMPLO);
 
-  function salvar(dados: DadosHabito) {
-    if (editando && habito) {
-      setHabito({ ...habito, ...dados });
-    } else {
-      setHabito({
-        id: Date.now().toString(),
-        ...dados,
-        criadoEm: new Date().toISOString(),
-        sequencia: 0,
-        totalConclusoes: 0,
-      });
-    }
-
-    setEditando(false);
-    setTela("detalhe");
+  function criarHabito(dados: DadosHabito) {
+    setHabito({
+      id: Date.now().toString(),
+      ...dados,
+      criadoEm: new Date().toISOString(),
+      sequencia: 0,
+      totalConclusoes: 0,
+    });
+    Alert.alert("Sucesso", "Hábito salvo!");
   }
 
-  function iniciarEdicao() {
-    setEditando(true);
-    setTela("formulario");
+  function salvarEdicaoHabito(dados: DadosHabito) {
+    setHabito((atual) => ({ ...atual, ...dados }));
+    setTelaFluxo("detalhe");
   }
 
-  function excluir() {
-    setHabito(null);
-    setTela("formulario");
+  function excluirHabito() {
+    Alert.alert("Excluir", "Ação de excluir acionada.");
   }
 
-  function voltarDoFormulario() {
-    setEditando(false);
-    if (habito) setTela("detalhe");
+  if (MODO_TELA === "criar") {
+    return (
+      <SafeAreaProvider>
+        <SafeAreaView style={styles.container}>
+          <StatusBar style="dark" />
+          <CriarHabitoScreen onCriar={criarHabito} />
+        </SafeAreaView>
+      </SafeAreaProvider>
+    );
   }
 
   return (
@@ -51,19 +64,17 @@ export default function App() {
       <SafeAreaView style={styles.container}>
         <StatusBar style="dark" />
 
-        {tela === "detalhe" && habito ? (
+        {telaFluxo === "detalhe" ? (
           <DetalheHabitoScreen
             habito={habito}
-            onVoltar={() => setTela("formulario")}
-            onEditar={iniciarEdicao}
-            onExcluir={excluir}
+            onEditar={() => setTelaFluxo("editar")}
+            onExcluir={excluirHabito}
           />
         ) : (
-          <NovoHabitoScreen
-            key={editando ? "editar" : "novo"}
-            habitoInicial={editando ? habito : null}
-            onSalvar={salvar}
-            onVoltar={voltarDoFormulario}
+          <EditarHabitoScreen
+            habito={habito}
+            onSalvarEdicao={salvarEdicaoHabito}
+            onVoltar={() => setTelaFluxo("detalhe")}
           />
         )}
       </SafeAreaView>

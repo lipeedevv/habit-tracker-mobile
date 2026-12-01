@@ -1,29 +1,39 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { Botao } from "../Components/Botao";
 import { CampoTexto } from "../Components/CampoTexto";
 import { Chip } from "../Components/Chip";
+import { Header } from "../Components/Header";
 import { SecaoFormulario } from "../Components/SecaoFormulario";
 import { SeletorDias } from "../Components/SeletorDias";
 import { CATEGORIAS, TODOS_OS_DIAS } from "../constants";
 import { colors, spacing } from "../theme";
 import { Categoria, DadosHabito, Frequencia, Habito } from "../types";
-import { Header } from "../Components/Header";
-import { Botao } from "../Components/Botao";
 
-type NovoHabitoScreenProps = {
-  habitoInicial?: Habito | null;
-  onSalvar: (dados: DadosHabito) => void;
+type EditarHabitoScreenProps = {
+  habito: Habito;
+  onSalvarEdicao: (dados: DadosHabito) => void;
   onVoltar: () => void;
 };
 
-export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabitoScreenProps) {
-  const editando = Boolean(habitoInicial);
-
-  const [titulo, setTitulo] = useState(habitoInicial?.titulo ?? "");
-  const [categoria, setCategoria] = useState<Categoria>(habitoInicial?.categoria ?? "Saúde");
-  const [frequencia, setFrequencia] = useState<Frequencia>(habitoInicial?.frequencia ?? "diario");
-  const [dias, setDias] = useState<number[]>(habitoInicial?.diasSemana ?? TODOS_OS_DIAS);
+export function EditarHabitoScreen({
+  habito,
+  onSalvarEdicao,
+  onVoltar,
+}: EditarHabitoScreenProps) {
+  const [titulo, setTitulo] = useState(habito.titulo);
+  const [categoria, setCategoria] = useState<Categoria>(habito.categoria);
+  const [frequencia, setFrequencia] = useState<Frequencia>(habito.frequencia);
+  const [dias, setDias] = useState<number[]>(habito.diasSemana);
   const [erro, setErro] = useState("");
+
+  useEffect(() => {
+    setTitulo(habito.titulo);
+    setCategoria(habito.categoria);
+    setFrequencia(habito.frequencia);
+    setDias(habito.diasSemana);
+    setErro("");
+  }, [habito]);
 
   function alterarTitulo(texto: string) {
     setTitulo(texto);
@@ -31,6 +41,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
   }
 
   function alternarDia(indice: number) {
+    setErro("");
     setDias((atual) =>
       atual.includes(indice)
         ? atual.filter((dia) => dia !== indice)
@@ -38,7 +49,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
     );
   }
 
-  function salvar() {
+  function salvarAlteracoes() {
     const tituloLimpo = titulo.trim();
 
     if (tituloLimpo === "") {
@@ -51,7 +62,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
       return;
     }
 
-    onSalvar({
+    onSalvarEdicao({
       titulo: tituloLimpo,
       categoria,
       frequencia,
@@ -61,7 +72,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
 
   return (
     <View style={styles.tela}>
-      <Header titulo={editando ? "Editar hábito" : "Novo hábito"} onVoltar={onVoltar} />
+      <Header titulo="Editar hábito" onVoltar={onVoltar} />
 
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
         <CampoTexto
@@ -91,14 +102,20 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
               grande
               texto="Diário"
               selecionado={frequencia === "diario"}
-              onPress={() => setFrequencia("diario")}
+              onPress={() => {
+                setErro("");
+                setFrequencia("diario");
+              }}
               style={styles.metade}
             />
             <Chip
               grande
               texto="Dias da semana"
               selecionado={frequencia === "semana"}
-              onPress={() => setFrequencia("semana")}
+              onPress={() => {
+                setErro("");
+                setFrequencia("semana");
+              }}
               style={styles.metade}
             />
           </View>
@@ -108,7 +125,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
 
         {erro !== "" && <Text style={styles.erro}>{erro}</Text>}
 
-        <Botao texto={editando ? "Salvar alterações" : "Salvar hábito"} onPress={salvar} />
+        <Botao texto="Salvar alterações" onPress={salvarAlteracoes} />
       </ScrollView>
     </View>
   );
