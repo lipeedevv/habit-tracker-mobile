@@ -102,7 +102,7 @@ export function Login({ navigation }: NativeStackScreenProps<RotasPrincipais, 'L
                         onChangeText={setSenha}
                     />
 
-                    <Button text="Entrar" onClick={() => navigation.replace('Abas')} />
+                    <Button text="Entrar" onClick={() => navigation.replace("Home")} />
                     <Button
                         text="Criar conta"
                         type={BUTTON_SECONDARY}
