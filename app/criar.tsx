@@ -10,16 +10,20 @@ function notificar(titulo: string, mensagem: string) {
     Alert.alert(titulo, mensagem);
 }
 
-export default function CriarPage() {
+export default function CriarPage({ navigation }: any) {
     function handleCriar(dados: DadosHabito) {
         console.log("Hábito criado:", dados);
         notificar("Sucesso", "Hábito salvo!");
     }
 
+    function handleVoltar() {
+        navigation?.navigate("Home");
+    }
+
     return (
         <CriarHabitoScreen
         onCriar={handleCriar}
-        onVoltar={() => {}}
+        onVoltar={handleVoltar}
         />
     );
 }

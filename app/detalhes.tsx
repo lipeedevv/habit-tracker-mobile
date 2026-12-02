@@ -23,14 +23,15 @@ function notificar(titulo: string, mensagem: string) {
     Alert.alert(titulo, mensagem);
 }
 
-export default function DetalhesPage() {
+export default function DetalhesPage({ navigation }: any) {
     const [habito] = useState<Habito>(HABITO_EXEMPLO);
 
     return (
         <DetalheHabitoScreen
-        habito={habito}
-        onEditar={() => router.push("/editar")}
-        onExcluir={() => notificar("Excluir", "Ação de excluir acionada.")}
+            habito={habito}
+            onEditar={() => navigation?.navigate("EditarHabito")}
+            onExcluir={() => notificar("Excluir", "Ação de excluir acionada.")}
+            onVoltar={() => navigation?.navigate("Home")}
         />
     );
 }

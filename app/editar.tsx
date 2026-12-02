@@ -1,4 +1,3 @@
-import { router } from "expo-router";
 import { useState } from "react";
 import { EditarHabitoScreen } from "../src/Screens/EditarHabitosScreen";
 import { DadosHabito, Habito } from "../src/types";
@@ -14,19 +13,19 @@ const HABITO_EXEMPLO: Habito = {
     totalConclusoes: 12,
 };
 
-export default function EditarPage() {
+export default function EditarPage({ navigation }: any) {
     const [habito, setHabito] = useState<Habito>(HABITO_EXEMPLO);
 
     function handleSalvarEdicao(dados: DadosHabito) {
         setHabito((atual) => ({ ...atual, ...dados }));
-        router.replace("/detalhes");
+        navigation?.navigate("Home");
     }
 
     return (
         <EditarHabitoScreen
         habito={habito}
         onSalvarEdicao={handleSalvarEdicao}
-        onVoltar={() => router.replace("/detalhes")}
+        onVoltar={() => navigation?.navigate("Home")}
         />
     );
 }
