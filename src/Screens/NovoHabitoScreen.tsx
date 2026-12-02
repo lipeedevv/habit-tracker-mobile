@@ -13,10 +13,9 @@ import { Botao } from "../Components/Botao";
 type NovoHabitoScreenProps = {
   habitoInicial?: Habito | null;
   onSalvar: (dados: DadosHabito) => void;
-  onVoltar: () => void;
 };
 
-export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabitoScreenProps) {
+export function NovoHabitoScreen({ habitoInicial, onSalvar }: NovoHabitoScreenProps) {
   const editando = Boolean(habitoInicial);
 
   const [titulo, setTitulo] = useState(habitoInicial?.titulo ?? "");
@@ -61,7 +60,7 @@ export function NovoHabitoScreen({ habitoInicial, onSalvar, onVoltar }: NovoHabi
 
   return (
     <View style={styles.tela}>
-      <Header titulo={editando ? "Editar hábito" : "Novo hábito"} onVoltar={onVoltar} />
+      <Header titulo={editando ? "Editar hábito" : "Novo hábito"} />
 
       <ScrollView contentContainerStyle={styles.conteudo} keyboardShouldPersistTaps="handled">
         <CampoTexto

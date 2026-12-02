@@ -9,20 +9,18 @@ import { descreverFrequencia, formatarData } from "../Utils/data";
 
 type DetalheHabitoScreenProps = {
   habito: Habito;
-  onVoltar: () => void;
   onEditar: () => void;
   onExcluir: () => void;
 };
 
 export function DetalheHabitoScreen({
   habito,
-  onVoltar,
   onEditar,
   onExcluir,
 }: DetalheHabitoScreenProps) {
   return (
     <View style={styles.tela}>
-      <Header titulo={habito.titulo} onVoltar={onVoltar} />
+      <Header titulo={habito.titulo} />
 
       <ScrollView contentContainerStyle={styles.conteudo}>
         <CartaoSequencia sequencia={habito.sequencia} totalConclusoes={habito.totalConclusoes} />

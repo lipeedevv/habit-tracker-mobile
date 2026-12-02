@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import type { RotasPrincipais } from "../routes";
 import Home from "../../components/Home";
 import { NovoHabitoScreen } from "./NovoHabitoScreen";
 import { DetalheHabitoScreen } from "./DetalheHabitoScreen";
 import type { DadosHabito, Habito } from "../types";
 
-type Props = NativeStackScreenProps<RotasPrincipais, "Home">;
 type Tela = "home" | "novo" | "detalhe";
 
 function chaveData(data: Date) {
@@ -18,7 +15,7 @@ function chaveData(data: Date) {
   return `${ano}-${mes}-${dia}`;
 }
 
-export function HabitosScreen({ navigation }: Props) {
+export function HabitosScreen() {
   const [tela, setTela] = useState<Tela>("home");
   const [habitos, setHabitos] = useState<Habito[]>([]);
   const [habitoSelecionado, setHabitoSelecionado] = useState<Habito | null>(null);
@@ -61,12 +58,10 @@ export function HabitosScreen({ navigation }: Props) {
         concluidosHoje={concluidosHoje}
         onAlternarConclusao={alternarConclusao}
         onAbrirHabito={(habito) => { setHabitoSelecionado(habito); setTela("detalhe"); }}
-        onAbrirConfiguracoes={() => navigation.navigate("Configuracoes")}
         onAdicionar={() => { setEditando(false); setTela("novo"); }}
       />}
       {tela === "detalhe" && habitoSelecionado && <DetalheHabitoScreen
         habito={habitoSelecionado}
-        onVoltar={() => setTela("home")}
         onEditar={() => { setEditando(true); setTela("novo"); }}
         onExcluir={() => {
           setHabitos((lista) => lista.filter((habito) => habito.id !== habitoSelecionado.id));
@@ -79,7 +74,6 @@ export function HabitosScreen({ navigation }: Props) {
         key={editando ? `editar-${habitoSelecionado?.id}` : "novo"}
         habitoInicial={editando ? habitoSelecionado : null}
         onSalvar={salvar}
-        onVoltar={() => { setEditando(false); setTela("home"); }}
       />}
     </SafeAreaView>
   );

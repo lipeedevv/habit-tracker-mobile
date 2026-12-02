@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import type { Habito } from "../src/types";
 import { descreverFrequencia } from "../src/Utils/data";
@@ -8,13 +9,12 @@ type HomeProps = {
   concluidosHoje: string[];
   onAlternarConclusao: (id: string) => void;
   onAbrirHabito: (habito: Habito) => void;
-  onAbrirConfiguracoes: () => void;
   onAdicionar: () => void;
 };
 
 const formatoData = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 
-export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onAbrirHabito, onAbrirConfiguracoes, onAdicionar }: HomeProps) {
+export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onAbrirHabito, onAdicionar }: HomeProps) {
   const agora = new Date();
   const hoje = agora.getDay();
   const habitosDeHoje = habitos.filter((habito) => habito.frequencia === "diario" || habito.diasSemana.includes(hoje));
@@ -30,9 +30,7 @@ export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onA
         <View style={styles.cabecalho}>
           <View style={styles.linhaTopo}>
             <Text style={styles.marca}>HABIT TRACKER</Text>
-            <Pressable accessibilityRole="button" onPress={onAbrirConfiguracoes} hitSlop={8}>
-              <Text style={styles.configuracoes}>Configurações</Text>
-            </Pressable>
+            <View accessibilityLabel="Configurações"><Ionicons name="settings-outline" size={24} color="#FFFFFF" /></View>
           </View>
           <Text accessibilityRole="header" style={styles.data}>{dataFormatada}</Text>
           <View style={styles.linhaProgresso}>
@@ -76,7 +74,6 @@ const styles = StyleSheet.create({
   cabecalho: { backgroundColor: "#074835", borderBottomLeftRadius: 24, borderBottomRightRadius: 24, paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24 },
   linhaTopo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center" },
   marca: { color: "#BEEBD0", fontSize: 12, fontWeight: "600", letterSpacing: 1.4 },
-  configuracoes: { color: "#FFFFFF", fontSize: 14 },
   data: { color: "#FFFFFF", fontSize: 24, fontWeight: "700", marginTop: 12 },
   linhaProgresso: { flexDirection: "row", justifyContent: "space-between", marginTop: 28, marginBottom: 10 },
   textoClaro: { color: "#FFFFFF", fontSize: 14 },
