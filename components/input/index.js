@@ -1,4 +1,3 @@
-
 import { View, TextInput, StyleSheet } from "react-native";
 
 export function Input({ placeholder, value, onChangeText, secureTextEntry }) {
