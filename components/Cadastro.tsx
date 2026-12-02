@@ -77,9 +77,6 @@ export default function Cadastro() {
           <View style={styles.cabecalho}>
             <Text style={styles.marca}>HABIT TRACKER</Text>
             <Text style={styles.titulo}>Criar conta</Text>
-            <Text style={styles.descricao}>
-              Cadastro local: seus dados ficam somente neste aparelho.
-            </Text>
           </View>
 
           <Campo rotulo="Nome completo" placeholder="Ex.: Felipe Sá" />
