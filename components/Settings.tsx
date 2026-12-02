@@ -1,3 +1,8 @@
+import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
+import type { CompositeScreenProps } from "@react-navigation/native";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import type { RotasAbas, RotasPrincipais } from "../src/routes";
 import { useState } from "react";
 import {
   View,
@@ -11,7 +16,13 @@ import {
 } from "react-native";
 import { Button, BUTTON_PRIMARY, BUTTON_SECONDARY } from "./button";
 
-export function Settings() {
+type SettingsProps = CompositeScreenProps<
+  BottomTabScreenProps<RotasAbas, "Configuracoes">,
+  NativeStackScreenProps<RotasPrincipais, "Abas">
+>;
+
+export function Settings({ navigation }: SettingsProps) {
+  const insets = useSafeAreaInsets();
   const [nome, setNome] = useState("Visitante");
   const [email, setEmail] = useState("");
   const [novoNome, setNovoNome] = useState("");
@@ -38,9 +49,19 @@ export function Settings() {
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+    <ScrollView
+      style={styles.container}
+      contentContainerStyle={[
+        styles.content,
+        { paddingTop: styles.content.paddingTop + insets.top },
+      ]}
+    >
       <View style={styles.header}>
-        <Pressable>
+        <Pressable
+          accessibilityRole="button"
+          style={{ zIndex: 1 }}
+          onPress={() => navigation.navigate("Habitos")}
+        >
           <Text style={styles.back}>← Voltar</Text>
         </Pressable>
 
@@ -88,9 +109,7 @@ export function Settings() {
         <Button
           text="Criar conta"
           type={BUTTON_PRIMARY}
-          onClick={() =>
-            Alert.alert("Criar conta", "Navegação entre as telas em desenvolvimento.")
-          }
+          onClick={() => navigation.navigate("Cadastro")}
         />
       </View>
 
