@@ -105,14 +105,6 @@ export function Settings({ navigation }: SettingsProps) {
         </View>
       </View>
 
-      <View style={styles.createButton}>
-        <Button
-          text="Criar conta"
-          type={BUTTON_PRIMARY}
-          onClick={() => navigation.navigate("Cadastro")}
-        />
-      </View>
-
       <Modal
         visible={modalVisivel}
         transparent
@@ -253,12 +245,6 @@ const styles = StyleSheet.create({
     width: 180,
     alignSelf: "center",
     marginTop: 5,
-  },
-
-  createButton: {
-    width: 130,
-    alignSelf: "center",
-    marginTop: 18,
   },
 
   modalFundo: {

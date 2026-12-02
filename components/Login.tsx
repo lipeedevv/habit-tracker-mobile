@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import {
-    Alert,
     KeyboardAvoidingView,
     Platform,
     Pressable,
@@ -11,7 +10,9 @@ import {
     View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { Button } from './button';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RotasPrincipais } from '../src/routes';
+import { Button, BUTTON_SECONDARY } from './button';
 
 type CampoProps = {
     rotulo: string;
@@ -60,13 +61,9 @@ function Campo({ rotulo, placeholder, tipo = 'email', value, onChangeText }: Cam
     );
 }
 
-export function Login() {
+export function Login({ navigation }: NativeStackScreenProps<RotasPrincipais, 'Login'>) {
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
-
-    function entrar() {
-        Alert.alert('Login', 'Botão de login clicado!');
-    }
 
     return (
         <KeyboardAvoidingView
@@ -105,7 +102,12 @@ export function Login() {
                         onChangeText={setSenha}
                     />
 
-                    <Button text="Entrar" onClick={entrar} />
+                    <Button text="Entrar" onClick={() => navigation.replace('Abas')} />
+                    <Button
+                        text="Criar conta"
+                        type={BUTTON_SECONDARY}
+                        onClick={() => navigation.navigate('Cadastro')}
+                    />
                 </View>
             </ScrollView>
         </KeyboardAvoidingView>

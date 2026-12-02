@@ -11,7 +11,9 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { Button } from './button';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RotasPrincipais } from '../src/routes';
+import { Button, BUTTON_SECONDARY } from './button';
 
 type CampoProps = {
   rotulo: string;
@@ -56,10 +58,10 @@ function Campo({ rotulo, placeholder, tipo = 'nome' }: CampoProps) {
   );
 }
 
-export default function Cadastro() {
+export default function Cadastro({ navigation }: NativeStackScreenProps<RotasPrincipais, 'Cadastro'>) {
   function criarConta() {
-    Alert.alert('Cadastro', 'Tela de cadastro em desenvolvimento.');
-  }
+  navigation.goBack();
+}
 
   return (
     <KeyboardAvoidingView
@@ -93,6 +95,11 @@ export default function Cadastro() {
           />
 
           <Button text="Criar conta" onClick={criarConta} />
+          <Button
+            text="Já tenho conta"
+            type={BUTTON_SECONDARY}
+            onClick={() => navigation.goBack()}
+          />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>
