@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
-import type { RotasAbas } from "../routes";
+import type { NativeStackScreenProps } from "@react-navigation/native-stack";
+import type { RotasPrincipais } from "../routes";
 import Home from "../../components/Home";
 import { NovoHabitoScreen } from "./NovoHabitoScreen";
 import { DetalheHabitoScreen } from "./DetalheHabitoScreen";
 import type { DadosHabito, Habito } from "../types";
 
-type Props = BottomTabScreenProps<RotasAbas, "Habitos">;
+type Props = NativeStackScreenProps<RotasPrincipais, "Home">;
 type Tela = "home" | "novo" | "detalhe";
 
 function chaveData(data: Date) {
