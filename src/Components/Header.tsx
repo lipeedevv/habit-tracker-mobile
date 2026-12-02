@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   voltar: {
-    color: colors.textMuted,
+    color: colors.primary,
     fontSize: 16,
     opacity: 0.6,
     marginRight: spacing.md,
