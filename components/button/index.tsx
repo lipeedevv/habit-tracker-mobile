@@ -5,12 +5,19 @@ export const BUTTON_SECONDARY = "secondary";
 export const BUTTON_DANGER = "danger";
 export const BUTTON_SUCCESS = "success";
 
+type ButtonProps = {
+    type?: typeof BUTTON_PRIMARY | typeof BUTTON_SECONDARY | typeof BUTTON_DANGER | typeof BUTTON_SUCCESS;
+    text: string;
+    onClick: () => void;
+    disabled?: boolean;
+};
+
 export function Button({
     type = BUTTON_PRIMARY,
     text,
     onClick,
     disabled = false
-}) {
+}: ButtonProps) {
     const buttonStyle = {
         [BUTTON_PRIMARY]: styles.buttonPrimary,
         [BUTTON_SECONDARY]: styles.buttonSecondary,

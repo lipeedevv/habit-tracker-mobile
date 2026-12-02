@@ -13,7 +13,15 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import { Button } from './button';
 
-function Campo({ rotulo, placeholder, tipo = 'email', value, onChangeText }) {
+type CampoProps = {
+    rotulo: string;
+    placeholder: string;
+    tipo?: 'email' | 'senha';
+    value: string;
+    onChangeText: (texto: string) => void;
+};
+
+function Campo({ rotulo, placeholder, tipo = 'email', value, onChangeText }: CampoProps) {
     const [mostrarSenha, setMostrarSenha] = useState(false);
     const ehSenha = tipo === 'senha';
 

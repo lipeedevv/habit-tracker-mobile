@@ -4,12 +4,14 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { NovoHabitoScreen } from './src/Screens/NovoHabitoScreen';
 import { DetalheHabitoScreen } from './src/Screens/DetalheHabitoScreen';
 
+import type { DadosHabito, Habito } from './src/types';
+
 export default function App() {
-  const [tela, setTela] = useState('novo');
-  const [habito, setHabito] = useState(null);
+  const [tela, setTela] = useState<'novo' | 'detalhe'>('novo');
+  const [habito, setHabito] = useState<Habito | null>(null);
   const [editando, setEditando] = useState(false);
 
-  function salvar(dados) {
+  function salvar(dados: DadosHabito) {
     setHabito(editando && habito
       ? { ...habito, ...dados }
       : {

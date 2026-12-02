@@ -8,12 +8,19 @@ import {
 } from 'react-native';
 import { Button } from '../button';
 
+type HabitoModalProps = {
+    nome: string;
+    setNome: (nome: string) => void;
+    adicionarHabito: () => void;
+    onClose: () => void;
+};
+
 export default function HabitoModal({
     nome,
     setNome,
     adicionarHabito,
     onClose,
-}) {
+}: HabitoModalProps) {
     return (
         <KeyboardAvoidingView
             style={styles.fundoPainel}
