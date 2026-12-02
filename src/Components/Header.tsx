@@ -3,15 +3,22 @@ import { colors, spacing } from "../theme";
 
 type HeaderProps = {
   titulo: string;
-  onVoltar: () => void;
+  onVoltar?: () => void;
 };
 
 export function Header({ titulo, onVoltar }: HeaderProps) {
   return (
     <View style={styles.container}>
-      <Pressable onPress={onVoltar} hitSlop={8}>
-        <Text style={styles.voltar}>← Voltar</Text>
-      </Pressable>
+      {onVoltar && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+          onPress={onVoltar}
+          hitSlop={8}
+        >
+          <Text style={styles.voltar}>← Voltar</Text>
+        </Pressable>
+      )}
       <Text style={styles.titulo} numberOfLines={1}>
         {titulo}
       </Text>
