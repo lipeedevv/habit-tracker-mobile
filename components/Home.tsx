@@ -17,8 +17,14 @@ const formatoData = new Intl.DateTimeFormat('pt-BR', {
     month: 'long',
 });
 
+type Habito = {
+    id: number;
+    nome: string;
+    concluido: boolean;
+};
+
 export default function Home() {
-    const [habitos, setHabitos] = useState([]);
+    const [habitos, setHabitos] = useState<Habito[]>([]);
     const [adicionando, setAdicionando] = useState(false);
     const [nome, setNome] = useState('');
     const proximoId = useRef(1);
@@ -50,7 +56,7 @@ export default function Home() {
         fecharFormulario();
     }
 
-    function alternarConclusao(id) {
+    function alternarConclusao(id: number) {
         setHabitos((lista) =>
             lista.map((habito) =>
                 habito.id === id

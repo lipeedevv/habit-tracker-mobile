@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { StatusBar } from "expo-status-bar";
 import { useState } from "react";
 import { Alert, StyleSheet } from "react-native";
@@ -88,3 +89,18 @@ const styles = StyleSheet.create({
     backgroundColor: colors.background,
   },
 });
+=======
+import { NavigationContainer } from '@react-navigation/native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Routes } from './src/routes';
+
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <NavigationContainer>
+        <Routes />
+      </NavigationContainer>
+    </SafeAreaProvider>
+  );
+}
+>>>>>>> origin/iasmim
