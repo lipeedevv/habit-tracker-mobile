@@ -81,8 +81,8 @@ export default function Cadastro({ navigation }: NativeStackScreenProps<RotasPri
             <Text style={styles.titulo}>Criar conta</Text>
           </View>
 
-          <Campo rotulo="Nome completo" placeholder="Ex.: Felipe Sá" />
-          <Campo rotulo="E-mail" placeholder="voce@email.com" tipo="email" />
+          <Campo rotulo="Nome completo" placeholder="Adicione o seu nome completo" />
+          <Campo rotulo="E-mail" placeholder="Adicione o seu e-mail" tipo="email" />
           <Campo
             rotulo="Senha"
             placeholder="Mínimo de 6 caracteres"

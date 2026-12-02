@@ -1,8 +1,3 @@
-import type { BottomTabScreenProps } from "@react-navigation/bottom-tabs";
-import type { CompositeScreenProps } from "@react-navigation/native";
-import type { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import type { RotasAbas, RotasPrincipais } from "../src/routes";
 import { useState } from "react";
 import {
   View,
@@ -14,14 +9,10 @@ import {
   Modal,
   TextInput,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, BUTTON_PRIMARY, BUTTON_SECONDARY } from "./button";
 
-type SettingsProps = CompositeScreenProps<
-  BottomTabScreenProps<RotasAbas, "Configuracoes">,
-  NativeStackScreenProps<RotasPrincipais, "Abas">
->;
-
-export function Settings({ navigation }: SettingsProps) {
+export function Settings() {
   const insets = useSafeAreaInsets();
   const [nome, setNome] = useState("Visitante");
   const [email, setEmail] = useState("");
@@ -57,13 +48,9 @@ export function Settings({ navigation }: SettingsProps) {
       ]}
     >
       <View style={styles.header}>
-        <Pressable
-          accessibilityRole="button"
-          style={{ zIndex: 1 }}
-          onPress={() => navigation.navigate("Habitos")}
-        >
+        <View style={{ zIndex: 1 }}>
           <Text style={styles.back}>← Voltar</Text>
-        </Pressable>
+        </View>
 
         <Text style={styles.title}>Configurações</Text>
       </View>
