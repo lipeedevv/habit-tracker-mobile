@@ -1,3 +1,4 @@
+
 import { ScrollView, StyleSheet, View } from "react-native";
 import { Botao } from "../Components/Botao";
 import { CartaoInfo } from "../Components/CartaoInfo";
@@ -11,16 +12,18 @@ type DetalheHabitoScreenProps = {
   habito: Habito;
   onEditar: () => void;
   onExcluir: () => void;
+  onVoltar?: () => void;
 };
 
 export function DetalheHabitoScreen({
   habito,
   onEditar,
   onExcluir,
+  onVoltar,
 }: DetalheHabitoScreenProps) {
   return (
     <View style={styles.tela}>
-      <Header titulo={habito.titulo} />
+      <Header titulo={habito.titulo} onVoltar={onVoltar} />
 
       <ScrollView contentContainerStyle={styles.conteudo}>
         <CartaoSequencia sequencia={habito.sequencia} totalConclusoes={habito.totalConclusoes} />

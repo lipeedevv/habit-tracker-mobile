@@ -4,21 +4,70 @@ import {
   Text,
   StyleSheet,
   Alert,
+  Platform,
   ScrollView,
   Pressable,
   Modal,
   TextInput,
 } from "react-native";
+import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, BUTTON_PRIMARY, BUTTON_SECONDARY } from "./button";
 
-export function Settings() {
+type SettingsProps = {
+  onVoltar?: () => void;
+  onExcluirConta?: () => void;
+};
+
+export function Settings({ onVoltar, onExcluirConta }: SettingsProps) {
+  const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const [nome, setNome] = useState("Visitante");
   const [email, setEmail] = useState("");
   const [novoNome, setNovoNome] = useState("");
   const [novoEmail, setNovoEmail] = useState("");
   const [modalVisivel, setModalVisivel] = useState(false);
+
+  function handleVoltar() {
+    if (onVoltar) {
+      onVoltar();
+      return;
+    }
+    navigation.navigate("Home");
+  }
+
+  function irParaLogin() {
+    if (onExcluirConta) {
+      onExcluirConta();
+      return;
+    }
+    navigation.navigate("Login");
+  }
+
+  function handleExcluirConta() {
+    if (Platform.OS === "web" && typeof window !== "undefined") {
+      const confirmado = window.confirm(
+        "Tem certeza de que deseja excluir sua conta? Essa ação não pode ser desfeita."
+      );
+      if (confirmado) {
+        irParaLogin();
+      }
+      return;
+    }
+
+    Alert.alert(
+      "Excluir conta",
+      "Tem certeza de que deseja excluir sua conta? Essa ação não pode ser desfeita.",
+      [
+        { text: "Cancelar", style: "cancel" },
+        {
+          text: "Excluir",
+          style: "destructive",
+          onPress: irParaLogin,
+        },
+      ]
+    );
+  }
 
   function abrirEdicao() {
     setNovoNome(nome === "Visitante" ? "" : nome);
@@ -48,9 +97,14 @@ export function Settings() {
       ]}
     >
       <View style={styles.header}>
-        <View style={{ zIndex: 1 }}>
+        <Pressable
+          accessibilityRole="button"
+          onPress={handleVoltar}
+          hitSlop={8}
+          style={{ zIndex: 1 }}
+        >
           <Text style={styles.back}>← Voltar</Text>
-        </View>
+        </Pressable>
 
         <Text style={styles.title}>Configurações</Text>
       </View>
@@ -83,12 +137,22 @@ export function Settings() {
           <Text style={styles.description}>Conta local</Text>
         </View>
 
-        <View style={styles.editButton}>
-          <Button
-            text="Editar informações"
-            type={BUTTON_SECONDARY}
-            onClick={abrirEdicao}
-          />
+        <View style={styles.actionRow}>
+          <View style={styles.actionItem}>
+            <Button
+              text="Editar informações"
+              type={BUTTON_SECONDARY}
+              onClick={abrirEdicao}
+            />
+          </View>
+
+          <Pressable
+            accessibilityRole="button"
+            onPress={handleExcluirConta}
+            style={styles.deleteButton}
+          >
+            <Text style={styles.deleteButtonText}>Excluir conta</Text>
+          </Pressable>
         </View>
       </View>
 
@@ -228,10 +292,32 @@ const styles = StyleSheet.create({
     color: "#999999",
   },
 
-  editButton: {
-    width: 180,
-    alignSelf: "center",
+  actionRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
     marginTop: 5,
+  },
+
+  actionItem: {
+    flex: 1,
+  },
+
+  deleteButton: {
+    flex: 1,
+    borderWidth: 1,
+    borderColor: "#D9534F",
+    backgroundColor: "#FFF5F5",
+    borderRadius: 12,
+    paddingVertical: 12,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  deleteButtonText: {
+    color: "#C9302C",
+    fontSize: 13,
+    fontWeight: "bold",
   },
 
   modalFundo: {

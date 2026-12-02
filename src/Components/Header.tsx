@@ -1,16 +1,25 @@
+
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors, spacing } from "../theme";
 
 type HeaderProps = {
   titulo: string;
+  onVoltar?: () => void;
 };
 
-export function Header({ titulo }: HeaderProps) {
+export function Header({ titulo, onVoltar }: HeaderProps) {
   return (
     <View style={styles.container}>
-      <Pressable disabled accessibilityRole="button" accessibilityLabel="Voltar" accessibilityState={{ disabled: true }}>
-        <Text style={styles.voltar}>← Voltar</Text>
-      </Pressable>
+      {onVoltar && (
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Voltar"
+          onPress={onVoltar}
+          hitSlop={8}
+        >
+          <Text style={styles.voltar}>← Voltar</Text>
+        </Pressable>
+      )}
       <Text style={styles.titulo} numberOfLines={1}>
         {titulo}
       </Text>
@@ -22,6 +31,7 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
+    gap: spacing.md,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
@@ -30,8 +40,6 @@ const styles = StyleSheet.create({
   voltar: {
     color: colors.primary,
     fontSize: 16,
-    opacity: 0.6,
-    marginRight: spacing.md,
   },
   titulo: {
     flex: 1,

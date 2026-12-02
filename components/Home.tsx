@@ -10,11 +10,12 @@ type HomeProps = {
   onAlternarConclusao: (id: string) => void;
   onAbrirHabito: (habito: Habito) => void;
   onAdicionar: () => void;
+  onAbrirConfiguracoes?: () => void;
 };
 
 const formatoData = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 
-export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onAbrirHabito, onAdicionar }: HomeProps) {
+export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onAbrirHabito, onAdicionar, onAbrirConfiguracoes }: HomeProps) {
   const agora = new Date();
   const hoje = agora.getDay();
   const habitosDeHoje = habitos.filter((habito) => habito.frequencia === "diario" || habito.diasSemana.includes(hoje));
@@ -30,7 +31,7 @@ export default function Home({ habitos, concluidosHoje, onAlternarConclusao, onA
         <View style={styles.cabecalho}>
           <View style={styles.linhaTopo}>
             <Text style={styles.marca}>HABIT TRACKER</Text>
-            <View accessibilityLabel="Configurações"><Ionicons name="settings-outline" size={24} color="#FFFFFF" /></View>
+            <Pressable accessibilityRole="button" accessibilityLabel="Configurações" onPress={onAbrirConfiguracoes}><Ionicons name="settings-outline" size={24} color="#FFFFFF" /></Pressable>
           </View>
           <Text accessibilityRole="header" style={styles.data}>{dataFormatada}</Text>
           <View style={styles.linhaProgresso}>
