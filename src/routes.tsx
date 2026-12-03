@@ -5,7 +5,7 @@ import { Login } from "../components/Login";
 import { CriarHabitoScreen } from "./Screens/CriarHabitosScreen";
 import { DetalheHabitoScreen } from "./Screens/DetalheHabitoScreen";
 import { EditarHabitoScreen } from "./Screens/EditarHabitosScreen";
-import { Settings } from "../components/Settings"; // ajuste o caminho se estiver em outra pasta
+import { Settings } from "../components/Settings";
 import { Habito } from "./types";
 import Home from "../components/Home";
 
