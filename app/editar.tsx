@@ -1,32 +1,27 @@
-import { router } from "expo-router";
-import { useState } from "react";
+import { Redirect, router, useLocalSearchParams } from "expo-router";
 import { EditarHabitoScreen } from "../src/Screens/EditarHabitosScreen";
-import { DadosHabito, Habito } from "../src/types";
-
-const HABITO_EXEMPLO: Habito = {
-    id: "1",
-    titulo: "Beber 2L de água",
-    categoria: "Saúde",
-    frequencia: "diario",
-    diasSemana: [0, 1, 2, 3, 4, 5, 6],
-    criadoEm: new Date().toISOString(),
-    sequencia: 5,
-    totalConclusoes: 12,
-};
+import { useHabitos } from "../src/contexts/HabitosContext";
+import type { DadosHabito } from "../src/types";
 
 export default function EditarPage() {
-    const [habito, setHabito] = useState<Habito>(HABITO_EXEMPLO);
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const { habitos, editarHabito } = useHabitos();
+  const habito = habitos.find((item) => item.id === id);
 
-    function handleSalvarEdicao(dados: DadosHabito) {
-        setHabito((atual) => ({ ...atual, ...dados }));
-        router.replace("/detalhes");
-    }
+  if (!habito) return <Redirect href="/" />;
+  const habitoId = habito.id;
 
-    return (
-        <EditarHabitoScreen
-        habito={habito}
-        onSalvarEdicao={handleSalvarEdicao}
-        onVoltar={() => router.replace("/detalhes")}
-        />
-    );
+  function salvar(dados: DadosHabito) {
+    editarHabito(habitoId, dados);
+    router.replace(`/detalhes?id=${encodeURIComponent(habitoId)}`);
+  }
+
+  return (
+    <EditarHabitoScreen
+      key={habitoId}
+      habito={habito}
+      onSalvarEdicao={salvar}
+      onVoltar={() => router.back()}
+    />
+  );
 }
