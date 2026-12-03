@@ -10,17 +10,15 @@ import {
   Modal,
   TextInput,
 } from "react-native";
-import { useNavigation } from "@react-navigation/native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Button, BUTTON_PRIMARY, BUTTON_SECONDARY } from "./button";
 
 type SettingsProps = {
-  onVoltar?: () => void;
-  onExcluirConta?: () => void;
+  onVoltar: () => void;
+  onExcluirConta: () => void;
 };
 
 export function Settings({ onVoltar, onExcluirConta }: SettingsProps) {
-  const navigation = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const [nome, setNome] = useState("Visitante");
   const [email, setEmail] = useState("");
@@ -29,19 +27,11 @@ export function Settings({ onVoltar, onExcluirConta }: SettingsProps) {
   const [modalVisivel, setModalVisivel] = useState(false);
 
   function handleVoltar() {
-    if (onVoltar) {
-      onVoltar();
-      return;
-    }
-    navigation.navigate("Home");
+    onVoltar();
   }
 
   function irParaLogin() {
-    if (onExcluirConta) {
-      onExcluirConta();
-      return;
-    }
-    navigation.navigate("Login");
+    onExcluirConta();
   }
 
   function handleExcluirConta() {

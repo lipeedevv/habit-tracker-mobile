@@ -16,6 +16,7 @@ export function HabitosScreen() {
         onAlternarConclusao={alternarConclusao}
         onAbrirHabito={(habito) => router.push(`/detalhes?id=${encodeURIComponent(habito.id)}`)}
         onAdicionar={() => router.push("/criar")}
+        onAbrirConfiguracoes={() => router.push("/configuracoes")}
       />
     </SafeAreaView>
   );
