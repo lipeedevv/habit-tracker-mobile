@@ -15,6 +15,12 @@ import type { RotasPrincipais } from '../src/routes';
 import { router } from "expo-router";
 import { Button, BUTTON_SECONDARY } from './button';
 
+type LoginProps = {
+    navigation?: NativeStackScreenProps<RotasPrincipais, 'Login'>['navigation'];
+    onLogin?: () => void;
+    onCriarConta?: () => void;
+};
+
 type CampoProps = {
     rotulo: string;
     placeholder: string;
@@ -62,7 +68,7 @@ function Campo({ rotulo, placeholder, tipo = 'email', value, onChangeText }: Cam
     );
 }
 
-export function Login({ navigation }: NativeStackScreenProps<RotasPrincipais, 'Login'>) {
+export function Login({ navigation, onLogin, onCriarConta }: LoginProps) {
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
 
@@ -103,11 +109,11 @@ export function Login({ navigation }: NativeStackScreenProps<RotasPrincipais, 'L
                         onChangeText={setSenha}
                     />
 
-                    <Button text="Entrar" onClick={() => router.replace("/")} />
+                    <Button text="Entrar" onClick={() => onLogin ? onLogin() : navigation?.replace("Home")} />
                     <Button
                         text="Criar conta"
                         type={BUTTON_SECONDARY}
-                        onClick={() => navigation.navigate('Cadastro')}
+                        onClick={() => onCriarConta ? onCriarConta() : navigation?.navigate('Cadastro')}
                     />
                 </View>
             </ScrollView>

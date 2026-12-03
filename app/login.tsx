@@ -1,15 +1,11 @@
-import {
-  NavigationContainer,
-  NavigationIndependentTree,
-} from "@react-navigation/native";
-import { Routes } from "../src/routes";
+import { router } from "expo-router";
+import { Login } from "../components/Login";
 
-export default function LoginRota() {
+export default function LoginPage() {
   return (
-    <NavigationIndependentTree>
-      <NavigationContainer>
-        <Routes />
-      </NavigationContainer>
-    </NavigationIndependentTree>
+    <Login
+      onLogin={() => router.replace("/")}
+      onCriarConta={() => router.push("/cadastro")}
+    />
   );
 }

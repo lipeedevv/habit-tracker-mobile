@@ -15,6 +15,12 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RotasPrincipais } from '../src/routes';
 import { Button, BUTTON_SECONDARY } from './button';
 
+type CadastroProps = {
+  navigation?: NativeStackScreenProps<RotasPrincipais, 'Cadastro'>['navigation'];
+  onConcluir?: () => void;
+  onVoltarLogin?: () => void;
+};
+
 type CampoProps = {
   rotulo: string;
   placeholder: string;
@@ -58,10 +64,11 @@ function Campo({ rotulo, placeholder, tipo = 'nome' }: CampoProps) {
   );
 }
 
-export default function Cadastro({ navigation }: NativeStackScreenProps<RotasPrincipais, 'Cadastro'>) {
+export default function Cadastro({ navigation, onConcluir, onVoltarLogin }: CadastroProps) {
   function criarConta() {
-  navigation.goBack();
-}
+    if (onConcluir) onConcluir();
+    else navigation?.goBack();
+  }
 
   return (
     <KeyboardAvoidingView
@@ -98,7 +105,7 @@ export default function Cadastro({ navigation }: NativeStackScreenProps<RotasPri
           <Button
             text="Já tenho conta"
             type={BUTTON_SECONDARY}
-            onClick={() => navigation.goBack()}
+            onClick={() => onVoltarLogin ? onVoltarLogin() : navigation?.goBack()}
           />
         </View>
       </ScrollView>
