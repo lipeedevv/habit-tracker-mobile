@@ -12,6 +12,7 @@ import {
 import { StatusBar } from 'expo-status-bar';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RotasPrincipais } from '../src/routes';
+import { router } from "expo-router";
 import { Button, BUTTON_SECONDARY } from './button';
 
 type CampoProps = {
@@ -102,7 +103,7 @@ export function Login({ navigation }: NativeStackScreenProps<RotasPrincipais, 'L
                         onChangeText={setSenha}
                     />
 
-                    <Button text="Entrar" onClick={() => navigation.replace("Home")} />
+                    <Button text="Entrar" onClick={() => router.replace("/")} />
                     <Button
                         text="Criar conta"
                         type={BUTTON_SECONDARY}
