@@ -5,7 +5,7 @@ export default function ConfiguracoesPage() {
   return (
     <Settings
       onVoltar={() => router.replace("/")}
-      onExcluirConta={() => router.replace("/")}
+      onExcluirConta={() => router.replace("/login")}
     />
   );
 }
