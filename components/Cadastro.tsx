@@ -11,9 +11,17 @@ import {
   View,
 } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { Button } from './button';
+import type { NativeStackScreenProps } from '@react-navigation/native-stack';
+import type { RotasPrincipais } from '../src/routes';
+import { Button, BUTTON_SECONDARY } from './button';
 
-function Campo({ rotulo, placeholder, tipo = 'nome' }) {
+type CampoProps = {
+  rotulo: string;
+  placeholder: string;
+  tipo?: 'nome' | 'email' | 'senha';
+};
+
+function Campo({ rotulo, placeholder, tipo = 'nome' }: CampoProps) {
   const [mostrarSenha, setMostrarSenha] = useState(false);
   const ehSenha = tipo === 'senha';
 
@@ -50,10 +58,10 @@ function Campo({ rotulo, placeholder, tipo = 'nome' }) {
   );
 }
 
-export default function Cadastro() {
+export default function Cadastro({ navigation }: NativeStackScreenProps<RotasPrincipais, 'Cadastro'>) {
   function criarConta() {
-    Alert.alert('Cadastro', 'Tela de cadastro em desenvolvimento.');
-  }
+  navigation.goBack();
+}
 
   return (
     <KeyboardAvoidingView
@@ -71,13 +79,10 @@ export default function Cadastro() {
           <View style={styles.cabecalho}>
             <Text style={styles.marca}>HABIT TRACKER</Text>
             <Text style={styles.titulo}>Criar conta</Text>
-            <Text style={styles.descricao}>
-              Cadastro local: seus dados ficam somente neste aparelho.
-            </Text>
           </View>
 
-          <Campo rotulo="Nome completo" placeholder="Ex.: Felipe Sá" />
-          <Campo rotulo="E-mail" placeholder="voce@email.com" tipo="email" />
+          <Campo rotulo="Nome completo" placeholder="Adicione o seu nome completo" />
+          <Campo rotulo="E-mail" placeholder="Adicione o seu e-mail" tipo="email" />
           <Campo
             rotulo="Senha"
             placeholder="Mínimo de 6 caracteres"
@@ -90,6 +95,11 @@ export default function Cadastro() {
           />
 
           <Button text="Criar conta" onClick={criarConta} />
+          <Button
+            text="Já tenho conta"
+            type={BUTTON_SECONDARY}
+            onClick={() => navigation.goBack()}
+          />
         </View>
       </ScrollView>
     </KeyboardAvoidingView>

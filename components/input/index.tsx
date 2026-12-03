@@ -1,7 +1,8 @@
+import { View, TextInput, StyleSheet, type TextInputProps } from "react-native";
 
-import { View, TextInput, StyleSheet } from "react-native";
+type InputProps = Pick<TextInputProps, 'placeholder' | 'value' | 'onChangeText' | 'secureTextEntry'>;
 
-export function Input({ placeholder, value, onChangeText, secureTextEntry }) {
+export function Input({ placeholder, value, onChangeText, secureTextEntry }: InputProps) {
     return (
         <View style={styles.container}>
             <TextInput

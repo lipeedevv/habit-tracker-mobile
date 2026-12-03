@@ -1,3 +1,4 @@
+
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { colors, spacing } from "../theme";
 
@@ -37,8 +38,8 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.border,
   },
   voltar: {
+    color: colors.primary,
     fontSize: 16,
-    color: colors.textMuted,
   },
   titulo: {
     flex: 1,

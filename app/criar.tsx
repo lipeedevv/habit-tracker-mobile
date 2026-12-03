@@ -1,25 +1,15 @@
-import { Alert, Platform } from "react-native";
+import { router } from "expo-router";
 import { CriarHabitoScreen } from "../src/Screens/CriarHabitosScreen";
-import { DadosHabito } from "../src/types";
-
-function notificar(titulo: string, mensagem: string) {
-    if (Platform.OS === "web" && typeof window !== "undefined") {
-        window.alert(`${titulo}: ${mensagem}`);
-        return;
-    }
-    Alert.alert(titulo, mensagem);
-}
+import { useHabitos } from "../src/contexts/HabitosContext";
+import type { DadosHabito } from "../src/types";
 
 export default function CriarPage() {
-    function handleCriar(dados: DadosHabito) {
-        console.log("Hábito criado:", dados);
-        notificar("Sucesso", "Hábito salvo!");
-    }
+  const { criarHabito } = useHabitos();
 
-    return (
-        <CriarHabitoScreen
-        onCriar={handleCriar}
-        onVoltar={() => {}}
-        />
-    );
+  function salvar(dados: DadosHabito) {
+    criarHabito(dados);
+    router.replace("/");
+  }
+
+  return <CriarHabitoScreen onCriar={salvar} onVoltar={() => router.back()} />;
 }
